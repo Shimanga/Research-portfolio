@@ -61,15 +61,22 @@ h2.section-title {
     margin: 10px auto 0;
 }
 
-/* PROJECT CARDS: grid on desktop, one column on mobile */
+/* PROJECT CARDS
+   Desktop: 2 columns, so 2 projects on the first row and 2 on the second.
+   Mobile: 1 column, one project per block.
+   Cards in the same row always stretch to the same height. */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
-    align-items: start;
+    align-items: stretch;
 }
 
 .project-card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: 100%;
     background: #f7f9f5;
     padding: 25px;
     border-radius: 10px;
@@ -114,6 +121,7 @@ h2.section-title {
 }
 
 .tag-category {
+    align-self: flex-start;
     display: inline-block;
     background: #d9f5dc;
     color: #0a7a2f;
@@ -133,15 +141,21 @@ h2.section-title {
     color: #222;
 }
 
-/* LINK BUTTON */
+/* LINK BUTTON: pinned to the bottom of every card */
 .project-card a.project-link {
+    align-self: flex-start;
     display: inline-block;
-    margin-top: 20px;
+    margin-top: auto;
     background: #0b3d02;
     color: #fff;
     padding: 8px 14px;
     border-radius: 5px;
     text-decoration: none;
+}
+
+/* Space above the button, since margin-top:auto can collapse to zero on the tallest card */
+.project-card .tags.tools {
+    margin-bottom: 20px;
 }
 
 /* CONTACT */
@@ -165,6 +179,17 @@ footer {
     padding: 25px;
     background: #0b3d02;
     color: white;
+}
+
+/* MOBILE: one project per block */
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-header h1 {
+        font-size: 2em;
+    }
 }
 </style>
 </head>
@@ -235,7 +260,7 @@ footer {
           <!-- PROJECT 2 -->
         <div class="project-card">
             <h3>Zambia's Strategic Maize Reserve: A Simulation Study under Uncertain Harvests, Storage Losses and Import Delays</h3>
-            <span class="tag-category">Food Security & Reserve Planning</span>
+            <span class="tag-category">Food Security &amp; Reserve Planning</span>
             <p>This study asks how large Zambia's strategic maize reserve should be, and when the Food Reserve Agency should buy and release grain. A simulation model captures uncertain harvests, storage losses and import lead times, using national maize production, FRA purchase and storage records from Auditor General reports and ministerial statements. The model is then used to evaluate reserve sizes and buy/release rules. </p>
 
             <h4>Skills</h4>
@@ -285,7 +310,7 @@ footer {
            <!-- PROJECT 4 -->
         <div class="project-card">
             <h3>Retail Product Portfolio and Production Optimisation</h3>
-            <span class="tag-category">Food Supply Chains & Optimisation</span>
+            <span class="tag-category">Food Supply Chains &amp; Optimisation</span>
             <p>Two optimisation models built on 234,000 bakery transaction lines. A binary integer programme chooses which products to stock by the revenue of customer baskets it can serve in full, and a scenario-based linear programme allocates limited daily production capacity across those products. At 25 products, the optimised assortment serves 9.5 percentage points more revenue than a simple revenue ranking. Optimised production earns 6% to 15% more than allocating capacity in proportion to demand.</p>
 
             <h4>Skills</h4>
