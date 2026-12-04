@@ -61,6 +61,34 @@ h2.section-title {
     margin: 10px auto 0;
 }
 
+/* RESEARCH INTERESTS */
+#research-interests {
+    max-width: 900px;
+    text-align: center;
+}
+
+#research-interests h3 {
+    margin: 25px 0 12px;
+    font-size: 1.25em;
+    color: #0b3d02;
+}
+
+#research-interests p {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+#research-interests .tags {
+    justify-content: center;
+    gap: 10px;
+}
+
+#research-interests .tags li {
+    background: #d9f5dc;
+    color: #0a7a2f;
+    font-weight: 600;
+}
+
 /* PROJECT CARDS
    Desktop: 2 columns, so 2 projects on the first row and 2 on the second.
    Mobile: 1 column, one project per block.
@@ -139,6 +167,21 @@ h2.section-title {
 .tags.tools li {
     background: #e6e6e6;
     color: #222;
+}
+
+/* STATUS BADGE AND RESEARCH SUMMARY */
+.status {
+    align-self: flex-start;
+    margin: 0 0 12px;
+    padding: 3px 10px;
+    border: 1px solid #d4a017;
+    border-radius: 4px;
+    background: #fff8e1;
+    color: #7a5b00;
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
 }
 
 /* LINK BUTTON: pinned to the bottom of every card */
@@ -221,6 +264,28 @@ footer {
     </p>
 </section>
 
+<!-- RESEARCH INTERESTS -->
+<section id="research-interests">
+    <h2 class="section-title">Research Interests</h2>
+
+    <h3>Research focus</h3>
+    <p>
+        Integrating predictive analytics, mathematical optimisation and 
+        decision-making under uncertainty to improve the resilience and 
+        efficiency of complex production and supply-chain systems.
+    </p>
+
+    <h3>Core disciplines</h3>
+    <ul class="tags">
+        <li>Operations Research</li>
+        <li>Stochastic and robust optimisation</li>
+        <li>Mathematical programming</li>
+        <li>Predictive analytics</li>
+        <li>Simulation modelling</li>
+        <li>Supply chain and production systems</li>
+    </ul>
+</section>
+
 <!-- PROJECTS -->
 <section id="projects">
     <h2 class="section-title">Research &amp; Projects</h2>
@@ -229,9 +294,10 @@ footer {
 
           <!-- PROJECT 1 -->
         <div class="project-card">
+            <span class="status">Working paper (Zenodo)</span>
             <h3>Beyond Rainfall Totals: Excess Moisture, Planting Window Shifts, and Provincial Yield Differences in Zambian Maize Systems</h3>
             <span class="tag-category">Climate &amp; Production Risk</span>
-            <p>Panel regression with SPI drought indexing shows that total seasonal rainfall explains very little of maize yield variation across Zambia’s provinces. Excess moisture, not drought, is the larger constraint in most provinces.</p>
+            <p>This paper asks whether total seasonal rainfall explains provincial maize yield differences in Zambia, or whether excess moisture and planting window shifts matter more. Using a two-way fixed effects panel with Driscoll-Kraay standard errors and SPI drought indexing across 44 seasons, it finds that total rainfall explains very little of the variation and that excess moisture, not drought, is the larger constraint in most provinces. The data are province-level, so farm-level variation is not captured.</p>
 
             <h4>Skills</h4>
             <ul class="tags skills">
@@ -259,9 +325,10 @@ footer {
 
           <!-- PROJECT 2 -->
         <div class="project-card">
+            <span class="status">In preparation</span>
             <h3>Zambia's Strategic Maize Reserve: A Simulation Study under Uncertain Harvests, Storage Losses and Import Delays</h3>
             <span class="tag-category">Food Security &amp; Reserve Planning</span>
-            <p>This study asks how large Zambia's strategic maize reserve should be, and when the Food Reserve Agency should buy and release grain. A simulation model captures uncertain harvests, storage losses and import lead times, using national maize production, FRA purchase and storage records from Auditor General reports and ministerial statements. The model is then used to evaluate reserve sizes and buy/release rules. </p>
+            <p>This study asks how large Zambia's strategic maize reserve should be to keep the yearly chance of an unmet national maize requirement below a chosen level. A simulation model captures uncertain harvests, storage losses, import lead times and supply outside the Food Reserve Agency, using national maize production and FRA purchase and storage records from Auditor General reports and ministerial statements. A 10% target needs about 250,000 tonnes and a 5% target about 1.85 million tonnes, but the 5% figure falls to 200,000 tonnes without the 2023/24 drought. Figures for 2025 and 2026 come from ministerial statements and are unaudited.</p>
 
             <h4>Skills</h4>
             <ul class="tags skills">
@@ -284,9 +351,10 @@ footer {
         
         <!-- PROJECT 3 -->
         <div class="project-card">
+            <span class="status">Completed analysis</span>
             <h3>Zambia Soya Bean Export Analysis 2021–2022</h3>
             <span class="tag-category">Commodity Markets &amp; Economics</span>
-            <p>This study analyses Zambia’s soya bean export performance, comparing export destinations, prices and local market returns to assess feasibility and profitability for farmers and agribusinesses.</p>
+            <p>This study analyses Zambia's soya bean export performance for 2021 to 2022, comparing export destinations, prices and local market returns to assess feasibility and profitability for farmers and agribusinesses. The analysis is descriptive, so it shows patterns rather than causes.</p>
 
             <h4>Skills</h4>
             <ul class="tags skills">
@@ -309,9 +377,10 @@ footer {
 
            <!-- PROJECT 4 -->
         <div class="project-card">
+            <span class="status">Completed project (GitHub)</span>
             <h3>Retail Product Portfolio and Production Optimisation</h3>
             <span class="tag-category">Food Supply Chains &amp; Optimisation</span>
-            <p>Two optimisation models built on 234,000 bakery transaction lines. A binary integer programme chooses which products to stock by the revenue of customer baskets it can serve in full, and a scenario-based linear programme allocates limited daily production capacity across those products. At 25 products, the optimised assortment serves 9.5 percentage points more revenue than a simple revenue ranking. Optimised production earns 6% to 15% more than allocating capacity in proportion to demand.</p>
+            <p>Two optimisation models built on 234,000 bakery transaction lines. A binary integer programme chooses which products to stock by the revenue of customer baskets it can serve in full, and a scenario-based linear programme allocates limited daily production capacity across those products. At 25 products, the optimised assortment serves 9.5 percentage points more revenue than a simple revenue ranking. Optimised production earns 6% to 15% more than allocating capacity in proportion to demand. The data come from a single retailer, so results may not transfer to other settings.</p>
 
             <h4>Skills</h4>
             <ul class="tags skills">
@@ -369,7 +438,7 @@ footer {
     <p>For inquiries about methodology, findings, or potential collaboration:</p>
     <p>📞 +260961743210</p>
     <p>📧 shimangam@yahoo.co.uk</p>
-    <p>🔗 <a href="https://www.linkedin.com/in/shimanga-mubitana">LinkedIn</a> | <a href="https://github.com/Shimanga">GitHub</a> | <a href="https://orcid.org/0009-0006-7013-521X">ORCID</a></p>
+    <p>🔗 <a href="https://www.linkedin.com/in/shimanga-mubitana">LinkedIn</a> | <a href="https://github.com/Shimanga">GitHub</a> | <a href="https://orcid.org/0009-0006-7013-521X">ORCID</a> | <a href="PASTE-CV-LINK-HERE">CV</a></p>
 </section>
 
 <footer>
