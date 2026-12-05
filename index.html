@@ -68,32 +68,61 @@ h2.section-title {
     margin: 10px auto 0;
 }
 
-/* RESEARCH INTERESTS */
-#research-interests {
+/* RESEARCH DIRECTION: all three tiers share the same dashed box */
+#research-direction {
     max-width: 900px;
-    text-align: center;
 }
 
-#research-interests h3 {
-    margin: 25px 0 12px;
-    font-size: 1.25em;
-    color: #0b3d02;
+.direction {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-#research-interests p {
-    max-width: 700px;
-    margin: 0 auto 12px;
+.tier {
+    padding: 22px 26px;
+    border: 1px dashed #9db78f;
+    border-radius: 10px;
 }
 
-#research-interests .tags {
-    justify-content: center;
-    gap: 10px;
+.tier-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #4d6b42;
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
-#research-interests .tags li {
-    background: #d9f5dc;
-    color: #0a7a2f;
-    font-weight: 600;
+.tier h3 {
+    margin: 0 0 8px;
+    font-size: 1.1em;
+    color: #2f4a26;
+}
+
+.tier p {
+    margin: 0;
+}
+
+/* Plain text tags (not buttons) */
+.tier .tags {
+    gap: 0;
+    margin-top: 10px;
+}
+
+.tier .tags li {
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    color: #4d6b42;
+    font-size: 0.9em;
+}
+
+.tier .tags li + li::before {
+    content: "\00b7";
+    margin: 0 10px;
+    color: #9db78f;
 }
 
 /* PROJECT CARDS
@@ -253,34 +282,37 @@ footer {
     <p class="header-background">MSc Financial Engineering (in progress), WorldQuant University | Lusaka, Zambia</p>
 </header>
 
-<!-- RESEARCH INTERESTS -->
-<section id="research-interests">
-    <h2 class="section-title">Research Interests</h2>
+<!-- RESEARCH DIRECTION -->
+<section id="research-direction">
+    <h2 class="section-title">Research Direction</h2>
 
-    <h3>Research focus</h3>
-    <p>
-        Integrating predictive analytics, mathematical optimisation and 
-        decision-making under uncertainty to improve the resilience and 
-        efficiency of complex production and supply-chain systems.
-    </p>
-    <p>
-        I apply mathematical modelling, statistical methods, simulation and 
-        optimisation to production planning, resource allocation, market 
-        decisions and operational efficiency, across agriculture, food 
-        systems, retail and supply chains.
-    </p>
+    <div class="direction">
 
-    <h3>Core disciplines</h3>
-    <ul class="tags">
-        <li>Operations Research</li>
-        <li>Stochastic and robust optimisation</li>
-        <li>Mathematical programming</li>
-        <li>Predictive analytics</li>
-        <li>Applied econometrics</li>
-        <li>Climate and production risk</li>
-        <li>Simulation modelling</li>
-        <li>Supply chain and production systems</li>
-    </ul>
+        <div class="tier tier-method">
+            <span class="tier-label">Method</span>
+            <h3>Mathematical Modelling, Optimisation and Decision-Making Under Uncertainty</h3>
+            <ul class="tags">
+                <li>Operations Research</li>
+                <li>Stochastic and robust optimisation</li>
+                <li>Simulation modelling</li>
+                <li>Applied econometrics</li>
+                <li>Predictive analytics</li>
+            </ul>
+        </div>
+
+        <div class="tier tier-primary">
+            <span class="tier-label">Primary application</span>
+            <h3>Agricultural and Commodity Systems</h3>
+            <p>Production systems, agricultural markets, commodity reserves, food supply chains, climate risk and resource allocation.</p>
+        </div>
+
+        <div class="tier tier-secondary">
+            <span class="tier-label">Also applied to</span>
+            <h3>Production, Retail and Supply Chain Systems</h3>
+            <p>Optimisation, inventory management, production planning and constrained resource allocation.</p>
+        </div>
+
+    </div>
 </section>
 
 <!-- PROJECTS -->
